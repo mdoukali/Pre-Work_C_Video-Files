@@ -4,7 +4,7 @@
 #   def reverse_string(s):
 #       return s[::-1]
 
-# The space complexity for Function A would be O(1) because only one character would be returned no matter how large the string is.
+# The space complexity for Function A would be O(n) because the same amount of memory that would be used for the input is used for the output. The same amount of characters are returned, the sequence of the characters are just inverted.
 
 # Function B:
 # def count_letters(text):
