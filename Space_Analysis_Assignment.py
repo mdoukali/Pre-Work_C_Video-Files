@@ -47,7 +47,7 @@ def load_emails_set(emails):
 
     return s
 
-# Time complexity: O(n^2)
+# Time complexity: O(n log n)
 # Space complexity: O(n)
 
 def load_emails_list(emails):
