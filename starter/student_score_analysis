@@ -1,0 +1,65 @@
+# Load, explore, filter, and analyze a dataset using pandas
+
+import pandas as pd
+
+data = {
+    "student": ["Alice", "Bob", "Charlie", "Diana", "Eve",
+                "Frank", "Grace", "Henry", "Iris", "Jack"],
+    "course": ["Python", "Python", "SQL", "SQL", "Python",
+               "SQL", "Python", "SQL", "Python", "SQL"],
+    "score": [92, 78, 85, 91, 88, 72, 95, 68, 84, 90],
+    "hours_studied": [20, 12, 18, 22, 15, 8, 25, 10, 16, 19],
+    "passed": [True, True, True, True, True, False, True, False, True, True]
+}
+
+print("         Overall Student Score Analysis:     \n")
+
+df = pd.DataFrame(data)
+
+print(df)
+
+# How many students are in each course?
+
+print("\n       Number of Students in Each Course:       \n")
+
+students_in_courses = df.groupby("course").size()
+
+print(students_in_courses)
+
+# What is the average score per course?
+
+print("\n       Average Score Per Course:       \n")
+
+average_score = df.groupby("course")["score"].mean()
+
+print(average_score)
+
+# Who are the top 3 students by score?
+
+print("\n       Top 3 Students:     \n")
+
+top_three = df[["student", "score"]].sort_values(by="score", ascending=False).iloc[:3]
+
+print(top_three)
+
+# What is the average hours studied for students who passed vs. didn't pass?
+
+print("\n       Hours Studied by Those Who Passed vs Failed     \n")
+
+average_hours = df.groupby("passed")["hours_studied"].mean().round(1)
+average_hours.index = average_hours.index.map({True: "Passed", False: "Failed"})
+print(average_hours.to_string)
+
+# Create a grade column (A, B, C, D, F)
+
+print("\n               Grade Column Added      ")
+
+df["grade"] = pd.cut(df["score"], bins=[0, 70, 80, 90, 101], labels=["F", "C", "B", "A"], right=False)
+
+print(df)
+
+# What's the grade distribution for each class
+
+grade_distribution = (df.groupby("course")["grade"].value_counts().unstack(fill_value=0)[["A", "B", "C", "F"]])
+
+print(grade_distribution.to_string())
